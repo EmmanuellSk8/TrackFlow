@@ -1,12 +1,28 @@
-import { ContainerProjects } from "./components/ContainerProjects"
+import { ProjectList } from "./components/ContainerProjects";
+import { TaskBoard } from "./components/OnBoardTask";
+import { ProjectProvider, UseProject } from "./context/ProjectProvider";
 
-function App() {
+const Main = () => {
+  const { currentProject } = UseProject();
 
   return (
-    <div className="m-5 ">
-      <ContainerProjects/>
+    <div>
+      {!currentProject && (
+        <>
+          <ProjectList />
+        </>
+      )}
+      {currentProject && <TaskBoard />}
     </div>
-  )
+  );
+};
+
+function App() {
+  return (
+    <ProjectProvider>
+      <Main />
+    </ProjectProvider>
+  );
 }
 
 export default App
