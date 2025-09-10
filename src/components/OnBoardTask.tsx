@@ -8,7 +8,7 @@ import { useState } from "react"
 import type { ColumnTasksProps } from "../types/ColumnTasksProps";
 import { ModalTaskDetails } from "./ModalTaskDetails";
 
-const CardTask = ({ title, state, NumberTask, onDelete, onDetails, onEdit, priority, openDetailsTaskModal }: TaskProps & TaskActionsProps) => {
+const CardTask = ({ title, state, numberTask, onDelete, onDetails, onEdit, priority, openDetailsTaskModal }: TaskProps & TaskActionsProps) => {
   const [showActions, SetShowActions] = useState(false);
   const handleActions = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -47,7 +47,7 @@ const CardTask = ({ title, state, NumberTask, onDelete, onDetails, onEdit, prior
             {state === "pending" && <Zap size={20} color="#50b9f0" /> || state === "doing" &&
               <Wrench size={20} color="#FBBF24" /> || state === "completed" && <BookmarkCheck size={20} color="#6A9A23" />}
           </div>
-          <p className="flex items-center gap-1">Tarea{priority === "low" && <span>{NumberTask}</span> || priority === "medium" && <span>{NumberTask}</span> || priority === "high" && <span>{NumberTask}</span>}</p>
+          <p className="flex items-center gap-1">Tarea{priority === "low" && <span>{numberTask}</span> || priority === "medium" && <span>{numberTask}</span> || priority === "high" && <span>{numberTask}</span>}</p>
         </div>
         {priority === "low" && <p className="bg-green-200 px-4 py-0.5 rounded-full text-sm text-green-800 font-semibold">Baja</p> || priority === "medium" && <p className="bg-amber-100 px-4 py-0.5 rounded-full text-sm text-amber-700 font-semibold">Media</p> || priority === "high" && <p className="bg-red-100 px-4 py-0.5 rounded-full text-sm text-red-600 font-semibold">Urgente</p>}
       </div>
@@ -79,8 +79,9 @@ const ColumnTask = ({ tasks, type }: ColumnTasksProps) => {
       </div>
       {tasks.map(task => (
         <CardTask
-          description=""
-          NumberTask={task.NumberTask}
+          createdAt={task.createdAt}
+          description={task.description}
+          numberTask={task.numberTask}
           closeModal={closeModal}
           openDetailsTaskModal={() => openModalForTask(task)}
           priority={task.priority}

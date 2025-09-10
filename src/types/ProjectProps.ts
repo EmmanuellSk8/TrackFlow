@@ -13,7 +13,7 @@ export type ProjectProps = {
 
 export type ProjectContextType = {
     projects: ProjectProps[];
-    addProject: (title: string, description: string) => void;
+    addProject: (project: ProjectProps) => void;
     selectProject: (id: string | null) => void;
     currentProject: ProjectProps | null;
     addTaskToProject: (projectId: string, task: TaskProps) => void;

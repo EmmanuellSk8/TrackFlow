@@ -2,7 +2,8 @@ export type TaskProps = {
     id?: string
     title: string;
     description: string;
-    NumberTask: number;
+    numberTask: number;
+    createdAt: string;
     priority: "low" | "medium" | "high"
     state: "pending" | "doing" | "completed"
 }
